@@ -3,7 +3,7 @@
 ![React](https://img.shields.io/badge/Frontend-React-087EA4?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?logo=typescript&logoColor=white)
 [![Load test — 345,600 readings saved](https://img.shields.io/badge/Load_test-345%2C600_readings_saved-238636)](#reproduce-the-accelerated-volume-test)
-[![Build & Smoke Test](https://github.com/nafsampson/Real-Time-IoT-Mesh-Monitoring-Control-Dashboard/actions/workflows/build-and-smoke-test.yml/badge.svg?branch=main)](https://github.com/nafsampson/Real-Time-IoT-Mesh-Monitoring-Control-Dashboard/actions/workflows/build-and-smoke-test.yml)
+[![Build & Smoke Test](https://github.com/nafsampson/Real-Time-IoT-Mesh-Monitoring-and-Control-Dashboard/actions/workflows/build-and-smoke-test.yml/badge.svg?branch=main)](https://github.com/nafsampson/Real-Time-IoT-Mesh-Monitoring-and-Control-Dashboard/actions/workflows/build-and-smoke-test.yml)
 
 ![Gateway Overview with seven days of telemetry activity](docs/screenshots/overview-7-days.png)
 
@@ -193,7 +193,7 @@ Use `--sensors` and `--readings-per-sensor` to change the load. The script check
 
 **Build & Smoke Test** runs on pushes and pull requests targeting main. It installs, lints, and builds the frontend, then builds the API and verifies 100 simulated telemetry readings. The test uses temporary credentials and storage.
 
-To run it manually, open [Build & Smoke Test](https://github.com/nafsampson/Real-Time-IoT-Mesh-Monitoring-Control-Dashboard/actions/workflows/build-and-smoke-test.yml) in GitHub Actions, choose **Run workflow**, and select **main**.
+To run it manually, open [Build & Smoke Test](https://github.com/nafsampson/Real-Time-IoT-Mesh-Monitoring-and-Control-Dashboard/actions/workflows/build-and-smoke-test.yml) in GitHub Actions, choose **Run workflow**, and select **main**.
 
 
 ## Design reference
