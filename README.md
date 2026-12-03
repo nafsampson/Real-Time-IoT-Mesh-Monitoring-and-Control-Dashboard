@@ -1,4 +1,8 @@
 # Smart X
+![ASP.NET Core .NET 10](https://img.shields.io/badge/ASP.NET_Core-.NET_10-512BD4?logo=dotnet&logoColor=white)
+![React](https://img.shields.io/badge/Frontend-React-087EA4?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?logo=typescript&logoColor=white)
+[![Load test — 345,600 readings saved](https://img.shields.io/badge/Load_test-345%2C600_readings_saved-238636)](#reproduce-the-accelerated-volume-test)
 
 ![Gateway Overview with seven days of telemetry activity](docs/screenshots/overview-7-days.png)
 
@@ -13,7 +17,7 @@ Smart X is an IoT device and network management platform that simulates a gatewa
 - **Manage the mesh.** Check which devices the gateway can reach, find the shortest-hop route, edit connections, and view the minimum spanning tree by link power cost. Actuator commands require an active route.
 - **Attach files.** Store photos, configuration files, and logs against a registered sensor. The API encrypts uploaded attachments.
 
-## Screenshots
+## Preview
 
 <details>
 <summary>Overview and device inventory</summary>
