@@ -13,75 +13,6 @@ Smart X is an IoT device and network management platform that simulates a gatewa
 - **Manage the mesh.** Check which devices the gateway can reach, find the shortest-hop route, edit connections, and view the minimum spanning tree by link power cost. Actuator commands require an active route.
 - **Attach files.** Store photos, configuration files, and logs against a registered sensor. The API encrypts uploaded attachments.
 
-## Run locally on Windows
-
-Install the .NET 10 SDK and a Node.js version supported by the Vite version in the client. Run the following from the repository root.
-
-### 1. Configure and start the API
-
-If you already configured the operator and encryption secrets for this project, skip the key generation and reuse your existing keys. Keep the encryption key stable if you want to reopen previously uploaded files.
-
-~~~powershell
-cd .\SmartX\SmartX.Api
-
-$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
-$bytes = New-Object byte[] 32
-$rng.GetBytes($bytes)
-$operatorKey = [BitConverter]::ToString($bytes).Replace("-", "")
-$rng.GetBytes($bytes)
-$encryptionKey = [BitConverter]::ToString($bytes).Replace("-", "")
-$rng.Dispose()
-
-dotnet user-secrets set "Access:OperatorKey" $operatorKey
-dotnet user-secrets set "FileEncryption:Key" $encryptionKey
-# Save the operator key securely before closing this terminal.
-$operatorKey
-
-dotnet run --launch-profile http
-~~~
-
-The API listens at **http://localhost:5048**.
-
-### 2. Start the frontend
-
-Open a second PowerShell terminal at the repository root.
-
-~~~powershell
-cd .\SmartX\smartx-client
-npm.cmd ci
-npm.cmd run dev
-~~~
-
-Open the Local URL printed by Vite, typically **http://localhost:5173**, and sign in with your operator key.
-
-### 3. Seed demo readings
-
-The API starts with ten demo devices. Run the script once per fresh API instance to create 32 sample readings across seven online measurement sensors. The readings are spread across the 24-hour and 7-day chart ranges.
-
-~~~powershell
-$api = "http://localhost:5048"
-$headers = @{ "X-SmartX-Request" = "1" }
-$secureKey = Read-Host "Smart X operator key" -AsSecureString
-$key = [System.Net.NetworkCredential]::new("", $secureKey).Password
-
-Invoke-RestMethod -Uri "$api/api/session" -Method Post `
-  -Headers $headers -ContentType "application/json" `
-  -Body (@{ key = $key } | ConvertTo-Json -Compress) `
-  -SessionVariable smartxSession -ErrorAction Stop
-
-Remove-Variable key, secureKey
-
-Invoke-RestMethod -Uri "$api/api/telemetry/seed" -Method Post `
-  -Headers $headers -WebSession $smartxSession `
-  -ContentType "application/json" -Body '{"count":12}' -ErrorAction Stop
-
-Invoke-RestMethod -Uri "$api/api/command-stream/seed" -Method Post `
-  -Headers $headers -WebSession $smartxSession `
-  -ContentType "application/json" -Body '{"count":20}' -ErrorAction Stop
-~~~
-
-To see device control affect telemetry, start simulating the Johannesburg power meter. In **Commands**, select the Johannesburg relay and turn it Off. The meter reports 0 W on its next reading. Undo restores the prior relay state and power readings resume.
-
 ## Screenshots
 
 <details>
@@ -169,7 +100,76 @@ The accelerated test peaked at about 247 MiB of sampled API private memory. The 
 
 Smart X is a simulator. Device registrations, command state, and telemetry history are held in memory and reset when the API restarts. Uploaded attachments use separate local storage.
 
-### Reproduce the accelerated volume test
+## Run locally on Windows
+
+Install the .NET 10 SDK and a Node.js version supported by the Vite version in the client. Run the following from the repository root.
+
+### 1. Configure and start the API
+
+If you already configured the operator and encryption secrets for this project, skip the key generation and reuse your existing keys. Keep the encryption key stable if you want to reopen previously uploaded files.
+
+~~~powershell
+cd .\SmartX\SmartX.Api
+
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$bytes = New-Object byte[] 32
+$rng.GetBytes($bytes)
+$operatorKey = [BitConverter]::ToString($bytes).Replace("-", "")
+$rng.GetBytes($bytes)
+$encryptionKey = [BitConverter]::ToString($bytes).Replace("-", "")
+$rng.Dispose()
+
+dotnet user-secrets set "Access:OperatorKey" $operatorKey
+dotnet user-secrets set "FileEncryption:Key" $encryptionKey
+# Save the operator key securely before closing this terminal.
+$operatorKey
+
+dotnet run --launch-profile http
+~~~
+
+The API listens at **http://localhost:5048**.
+
+### 2. Start the frontend
+
+Open a second PowerShell terminal at the repository root.
+
+~~~powershell
+cd .\SmartX\smartx-client
+npm.cmd ci
+npm.cmd run dev
+~~~
+
+Open the Local URL printed by Vite, typically **http://localhost:5173**, and sign in with your operator key.
+
+### 3. Seed demo readings
+
+The API starts with ten demo devices. Run the script once per fresh API instance to create 32 sample readings across seven online measurement sensors. The readings are spread across the 24-hour and 7-day chart ranges.
+
+~~~powershell
+$api = "http://localhost:5048"
+$headers = @{ "X-SmartX-Request" = "1" }
+$secureKey = Read-Host "Smart X operator key" -AsSecureString
+$key = [System.Net.NetworkCredential]::new("", $secureKey).Password
+
+Invoke-RestMethod -Uri "$api/api/session" -Method Post `
+  -Headers $headers -ContentType "application/json" `
+  -Body (@{ key = $key } | ConvertTo-Json -Compress) `
+  -SessionVariable smartxSession -ErrorAction Stop
+
+Remove-Variable key, secureKey
+
+Invoke-RestMethod -Uri "$api/api/telemetry/seed" -Method Post `
+  -Headers $headers -WebSession $smartxSession `
+  -ContentType "application/json" -Body '{"count":12}' -ErrorAction Stop
+
+Invoke-RestMethod -Uri "$api/api/command-stream/seed" -Method Post `
+  -Headers $headers -WebSession $smartxSession `
+  -ContentType "application/json" -Body '{"count":20}' -ErrorAction Stop
+~~~
+
+To see device control affect telemetry, start simulating the Johannesburg power meter. In **Commands**, select the Johannesburg relay and turn it Off. The meter reports 0 W on its next reading. Undo restores the prior relay state and power readings resume.
+
+## Reproduce the accelerated volume test
 
 Run this from the repository root. It builds and starts its own API on a temporary loopback port, uses disposable credentials and storage, and shuts down when the test finishes. An existing Smart X session and seed data are not required.
 
