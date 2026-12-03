@@ -1,0 +1,184 @@
+/* Application foundations
+ * Base design tokens, document resets, headers, dashboard structure, and shared card defaults.
+ */
+
+:root {
+    --accent: #159a9c;
+    --accent-hover: #128386;
+    --bg: #f4f7f9;
+    --card-bg: #fff;
+    --text-primary: #1f2933;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --success-color: #16834a;
+    --error-color: #c0392b;
+    --online: #16803c;
+    --offline: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+.app {
+    min-height: 100vh;
+}
+
+.header {
+    color: #fff;
+    background: linear-gradient(135deg,#0f2f37,#123c46);
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 6%;
+    display: flex;
+    box-shadow: 0 2px 12px #00000026;
+}
+
+.header h1 {
+    letter-spacing: -.5px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.header p {
+    opacity: .75;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.system-status {
+    background: #ffffff14;
+    border-radius: 999px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    display: flex;
+}
+
+.status-dot {
+    background: #4ade80;
+    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+    box-shadow: 0 0 0 3px #4ade8040;
+}
+
+.dashboard {
+    flex-direction: column;
+    gap: 24px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto 60px;
+    display: flex;
+}
+
+.welcome,
+.overview,
+.registration,
+.media-section,
+.media-selector,
+.alert-section {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 4px 14px #0000000d;
+}
+
+.welcome h2,
+.overview h2,
+.alert-header h2,
+.media-selector h2 {
+    margin-bottom: 6px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.welcome p,
+.overview p,
+.alert-header p,
+.media-selector p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.pillar-grid {
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    display: grid;
+}
+
+.pillar-card {
+    border: 1px solid var(--border-color);
+    text-align: left;
+    background: var(--card-bg);
+    cursor: pointer;
+    border-radius: 14px;
+    flex-direction: column;
+    min-height: 200px;
+    padding: 24px;
+    transition: transform .18s,box-shadow .18s,border-color .18s;
+    display: flex;
+    box-shadow: 0 1px 3px #0000000a;
+}
+
+.pillar-card.active {
+    border-color: var(--accent);
+}
+
+.pillar-card.active:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px #159a9c26;
+}
+
+.pillar-card.disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    background: #f8fafb;
+}
+
+.pillar-icon {
+    background: #159a9c1a;
+    border-radius: 10px;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    font-size: 26px;
+    display: flex;
+}
+
+.pillar-card.disabled .pillar-icon {
+    background: #eef1f3;
+}
+
+.pillar-card h3 {
+    margin-bottom: 8px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.pillar-card p {
+    color: var(--text-secondary);
+    flex-grow: 1;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+[hidden] {
+    display: none !important;
+}

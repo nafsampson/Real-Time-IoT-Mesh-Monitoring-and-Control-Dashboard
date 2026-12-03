@@ -1,0 +1,27 @@
+/* Operator sign-in
+ * Sign-in page layout and form card spacing.
+ */
+
+.operator-entry {
+    place-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    display: grid;
+}
+
+.operator-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    width: min(100%,420px);
+    padding: 26px;
+    box-shadow: 0 4px 18px #0f233717;
+}
+
+.operator-card h1 {
+    margin-bottom: 18px;
+}
+
+.operator-card button {
+    margin-top: 8px;
+}

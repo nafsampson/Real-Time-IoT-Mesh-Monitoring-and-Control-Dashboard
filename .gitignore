@@ -1,0 +1,10 @@
+.vs/
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/Uploads/
+.env
+.env.local
+*.user
+*.suo

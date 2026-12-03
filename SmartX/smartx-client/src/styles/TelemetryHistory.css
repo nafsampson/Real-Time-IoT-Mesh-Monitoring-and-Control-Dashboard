@@ -1,0 +1,119 @@
+/* Telemetry history
+ * History navigation, time-range presets, custom date inputs, and result summaries.
+ */
+
+.telemetry-range {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    display: grid;
+}
+
+.history-filter {
+    margin-bottom: 12px;
+}
+
+#telemetry-history {
+    scroll-margin-top: 12px;
+}
+
+.queue-actions,
+.history-filter-header {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    display: flex;
+}
+
+.history-filter-header {
+    justify-content: space-between;
+}
+
+.queue-actions a,
+.history-filter-header a {
+    color: var(--accent-hover);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.history-presets,
+.history-filter-actions,
+.history-results-summary {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    display: flex;
+}
+
+.history-presets button {
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    min-height: 38px;
+    color: var(--text-primary);
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.history-presets button:hover {
+    background: #f4f7fb;
+}
+
+.history-presets button[aria-pressed=true] {
+    border-color: var(--accent);
+    color: var(--accent-hover);
+    background: #e9f6f5;
+}
+
+.history-custom {
+    border: 1px solid var(--border-color);
+    background: #f7f9fc;
+    border-radius: 10px;
+    margin-top: 12px;
+    padding: 12px;
+}
+
+.history-boundary {
+    border: 0;
+    min-width: 0;
+}
+
+.history-boundary legend {
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.history-boundary-fields {
+    grid-template-columns: minmax(0,3fr) minmax(0,2fr);
+    gap: 8px;
+    display: grid;
+}
+
+.history-boundary-fields label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.history-boundary-fields input {
+    width: 100%;
+    min-width: 0;
+}
+
+.history-results-summary {
+    color: var(--text-secondary);
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.history-results-summary strong {
+    color: var(--text-primary);
+}
+
+.range-help {
+    color: var(--text-secondary);
+    margin: 8px 0 14px;
+    font-size: 13px;
+}

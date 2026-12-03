@@ -1,0 +1,15 @@
+/* Smart X styles
+ * Loads shared and page styles. Mosaic.css applies the dashboard theme afterward.
+ */
+
+@import "./styles/IngestionSimulation.css";
+@import "./styles/Foundations.css";
+@import "./styles/Overview.css";
+@import "./styles/Forms.css";
+@import "./styles/Ingestion.css";
+@import "./styles/Commands.css";
+@import "./styles/Network.css";
+@import "./styles/Panels.css";
+@import "./styles/TelemetryHistory.css";
+@import "./styles/SignIn.css";
+@import "./styles/Responsive.css";

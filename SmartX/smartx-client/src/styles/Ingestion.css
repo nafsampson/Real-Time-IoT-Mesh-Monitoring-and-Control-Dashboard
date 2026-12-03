@@ -1,0 +1,214 @@
+/* Ingestion page
+ * Sensor registration details, attachments, alert feed cards, and the telemetry table foundation.
+ */
+
+.media-list {
+    margin-block-start: 12px;
+}
+
+.media-item {
+    border: 1px solid var(--border-color);
+    background-color: #fafbfc;
+    border-radius: 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 14px 16px;
+    display: flex;
+}
+
+.media-item strong {
+    font-size: 14px;
+}
+
+.media-item p {
+    color: var(--text-secondary);
+    margin: 4px 0 0;
+    font-size: 13px;
+}
+
+.media-item a {
+    background-color: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .15s;
+}
+
+.media-item a:hover {
+    background-color: var(--accent-hover);
+}
+
+.media-selector select {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 320px;
+    margin-top: 14px;
+    padding: 11px 12px;
+    font-size: 14px;
+}
+
+.alert-header {
+    justify-content: space-between;
+    align-items: flex-start;
+    display: flex;
+}
+
+.alert-count {
+    text-align: center;
+    background: #eef1f3;
+    border-radius: 20px;
+    min-width: 32px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.alert-list {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+    display: flex;
+}
+
+.alert-card {
+    background: #f7f8f9;
+    border-left: 4px solid #999;
+    border-radius: 10px;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    display: flex;
+}
+
+.alert-card.high {
+    border-left-color: #e5a000;
+}
+
+.alert-card.critical {
+    border-left-color: var(--offline);
+}
+
+.alert-card.normal {
+    border-left-color: var(--online);
+}
+
+.alert-icon {
+    font-size: 18px;
+}
+
+.alert-content strong {
+    font-size: 14px;
+    display: block;
+}
+
+.alert-content p {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+.alert-content small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.no-alerts {
+    color: var(--online);
+    background: #f3f7f3;
+    border-radius: 10px;
+    margin-top: 16px;
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.telemetry-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 4px 14px #0000000d;
+}
+
+.telemetry-heading {
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    display: flex;
+}
+
+.telemetry-heading h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.telemetry-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.telemetry-table-wrapper {
+    margin-top: 12px;
+    overflow-x: auto;
+}
+
+.telemetry-table-wrapper table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.telemetry-table-wrapper th,
+.telemetry-table-wrapper td {
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px;
+    font-size: 14px;
+}
+
+.telemetry-table-wrapper th {
+    color: var(--text-secondary);
+    background: #f8fafc;
+    font-weight: 600;
+}
+
+.telemetry-message {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.alert-section .alert-list,
+.alert-section .no-alerts,
+.telemetry-card .telemetry-table-wrapper,
+.telemetry-card>p {
+    margin-top: 16px;
+}
+
+.registration-form {
+    align-items: start;
+}
+
+.registration-actions {
+    grid-column: 1 / -1;
+    display: flex;
+}
+
+.registration-form small {
+    color: var(--text-secondary);
+}
+
+.attachment-sensor {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+}
+
+.attachment-sensor select {
+    background: #fff;
+    margin: 0;
+}

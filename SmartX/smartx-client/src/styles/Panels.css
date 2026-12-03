@@ -1,0 +1,190 @@
+/* Shared layout and panels
+ * Dashboard layout refinements, keyboard focus, page spacing, scrollable cards, and sticky table headers.
+ */
+
+:root {
+    --accent: #08777b;
+    --accent-hover: #065d61;
+    --bg: #f3f6fa;
+    --text-primary: #142336;
+    --text-secondary: #4b6076;
+    --border-color: #dce5ee;
+    --panel-gap: 20px;
+}
+
+body {
+    color: var(--text-primary);
+    line-height: 1.45;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+[tabindex="0"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.header {
+    min-height: 84px;
+    box-shadow: none;
+    background: #102537;
+    gap: 16px;
+    padding: 16px max(4%,50% - 640px);
+}
+
+.header h1 {
+    font-size: 24px;
+}
+
+.header p {
+    margin-top: 1px;
+}
+
+.header-actions {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    display: flex;
+}
+
+.header-sign-out {
+    color: #fff;
+    cursor: pointer;
+    background: 0 0;
+    border: 1px solid #7392a5;
+    border-radius: 8px;
+    padding: 8px 13px;
+}
+
+.header-sign-out:hover {
+    background: #29485e;
+}
+
+.header-sign-out:focus-visible {
+    outline-color: #fff;
+}
+
+.dashboard {
+    gap: var(--panel-gap);
+    width: min(92%,1280px);
+    margin: 26px auto 56px;
+}
+
+.ingestion-page,
+.command-dashboard,
+.mesh-dashboard {
+    gap: var(--panel-gap);
+    grid-template-columns: minmax(0,1fr);
+    display: grid;
+}
+
+.ingestion-page>*,
+.command-dashboard>*,
+.mesh-dashboard>*,
+.mesh-two-column>* {
+    min-width: 0;
+}
+
+.pillar-grid {
+    gap: 12px;
+}
+
+.pillar-card {
+    min-height: 0;
+    box-shadow: none;
+    border-radius: 11px;
+    gap: 4px;
+    padding: 14px 17px;
+}
+
+.pillar-card.active {
+    border-color: var(--accent);
+    background: #e9f6f5;
+}
+
+.pillar-card.active:hover {
+    box-shadow: none;
+    transform: none;
+}
+
+.pillar-card h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.pillar-card p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.overview,
+.registration,
+.media-section,
+.media-selector,
+.alert-section,
+.telemetry-card,
+.command-panel,
+.mesh-panel {
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    margin: 0;
+    padding: 20px;
+    box-shadow: 0 2px 5px #0f23370b;
+}
+
+.list-panel {
+    background: var(--card-bg);
+    min-width: 0;
+    padding: 0;
+}
+
+.list-panel-header {
+    padding: 13px 20px 10px;
+}
+
+.list-panel-title {
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 15px;
+    display: flex;
+}
+
+.list-panel-header p {
+    color: var(--text-secondary);
+    margin: 4px 0 0;
+    font-size: 13px;
+}
+
+.list-panel-count {
+    color: #3c596b;
+    font-variant-numeric: tabular-nums;
+    background: #e9f2f5;
+    border-radius: 20px;
+    padding: 1px 8px;
+    font-size: 12px;
+}
+
+.list-panel-content {
+    padding: 8px 20px 20px;
+}
+
+.list-panel-content>.queue-summary:first-child {
+    margin-top: 0;
+}
+
+.list-panel .telemetry-table-wrapper,
+.list-panel .mesh-table-wrap,
+.scroll-list {
+    scrollbar-gutter: stable;
+    max-height: min(420px,58vh);
+    overflow: auto;
+}
+
+.list-panel thead th {
+    z-index: 1;
+    background: #f4f7fb;
+    position: sticky;
+    top: 0;
+}

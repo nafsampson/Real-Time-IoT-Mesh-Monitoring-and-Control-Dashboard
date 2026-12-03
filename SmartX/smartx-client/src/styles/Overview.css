@@ -1,0 +1,46 @@
+/* Sensor overview
+ * Sensor summary counts and navigation card interaction styles.
+ */
+
+.sensor-overview .stats-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: clamp(8px,1.5vw,18px);
+    margin-top: 12px;
+    display: grid;
+}
+
+.sensor-overview .stat-card {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: clamp(9px,1.6vw,18px);
+}
+
+.sensor-overview .sensor-count-label {
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    font-size: clamp(11px,1.5vw,13px);
+    font-weight: 600;
+}
+
+.sensor-overview .sensor-count-value {
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(19px,3vw,26px);
+    font-weight: 700;
+}
+
+.sensor-overview .online .sensor-count-value {
+    color: var(--online);
+}
+
+.sensor-overview .offline .sensor-count-value {
+    color: var(--offline);
+}
+
+.pillar-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.pillar-card:not(.active):not(.disabled):hover {
+    border-color: var(--accent);
+}

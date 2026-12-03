@@ -1,0 +1,58 @@
+/* Ingestion simulation
+ * Sensor selection, live readings, simulation actions, and reading status colors.
+ */
+
+.simulation-picker {
+    border: 0;
+    min-width: 0;
+}
+
+.simulation-picker legend {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.simulation-list.scroll-list {
+    max-height: min(280px, 50vh);
+    margin-top: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.simulation-option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, auto);
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    overflow-wrap: anywhere;
+}
+
+.simulation-option + .simulation-option { border-top: 1px solid var(--border-color); }
+
+.simulation-option small, .simulation-option time { display: block; color: var(--text-secondary); }
+
+.simulation-reading { text-align: end; }
+
+.simulation-statuses { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+
+.simulation-statuses .status-positive { color: var(--success-color); }
+
+.simulation-statuses .status-negative { color: var(--error-color); }
+
+.simulation-alert-target { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+
+.simulation-alert-target select { max-width: min(100%, 24rem); }
+
+.reading-normal, .simulation-reading.reading-normal time { color: var(--success-color); font-weight: 600; }
+
+.reading-out-of-range, .simulation-reading.reading-out-of-range time { color: var(--error-color); font-weight: 600; }
+
+@media (max-width: 560px) {
+    .simulation-option { grid-template-columns: auto minmax(0, 1fr); }
+    .simulation-reading { grid-column: 2; text-align: start; }
+}
+
+.simulation-actions {
+    margin-top: 14px;
+}

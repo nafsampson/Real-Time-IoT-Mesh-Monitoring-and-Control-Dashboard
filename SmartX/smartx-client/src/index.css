@@ -1,0 +1,261 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f9;
+    color: #1f2933;
+}
+
+button {
+    font: inherit;
+}
+
+.app {
+    min-height: 100vh;
+}
+
+.header {
+    background: #123c46;
+    color: white;
+    padding: 24px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .header h1 {
+        font-size: 30px;
+    }
+
+    .header p {
+        margin-top: 5px;
+        opacity: 0.8;
+    }
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #4ade80;
+    border-radius: 50%;
+}
+
+.dashboard {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+    .welcome h2 {
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    .welcome p {
+        color: #64748b;
+    }
+
+.pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.pillar-card {
+    border: none;
+    text-align: left;
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    min-height: 220px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .pillar-card.active:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .pillar-card.disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+
+.pillar-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.pillar-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.pillar-card p {
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.available,
+.coming-soon {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.available {
+    color: #16803c;
+}
+
+.coming-soon {
+    color: #64748b;
+}
+
+.overview {
+    margin-top: 40px;
+}
+
+    .overview h2 {
+        margin-bottom: 20px;
+    }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+    .stat-card span {
+        display: block;
+        color: #64748b;
+        margin-bottom: 10px;
+    }
+
+    .stat-card strong {
+        font-size: 32px;
+    }
+
+    .stat-card.online strong {
+        color: #16803c;
+    }
+
+    .stat-card.offline strong {
+        color: #dc2626;
+    }
+
+/* Sensor Registration Section Styles */
+.registration {
+    margin-top: 30px;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+    .section-heading h2 {
+        margin-bottom: 5px;
+    }
+
+    .section-heading p {
+        margin: 0;
+        color: #666;
+    }
+
+.registration-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+    .form-group label {
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 11px 12px;
+        border: 1px solid #d6dede;
+        border-radius: 8px;
+        font-size: 14px;
+        background: white;
+    }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #159a9c;
+        }
+
+.register-button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #159a9c;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .register-button:hover {
+        opacity: 0.9;
+    }
+
+.success-message {
+    margin-top: 15px;
+    color: #16834a;
+    font-weight: 600;
+}
+
+.error-message {
+    margin-top: 15px;
+    color: #c0392b;
+    font-weight: 600;
+}
+
+@media (max-width: 800px) {
+    .pillar-grid,
+    .stats-grid,
+    .registration-form {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}

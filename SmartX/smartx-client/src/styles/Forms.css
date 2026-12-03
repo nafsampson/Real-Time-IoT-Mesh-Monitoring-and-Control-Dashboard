@@ -1,0 +1,106 @@
+/* Shared forms
+ * Field layouts, input and button styling, and registration and upload form structure.
+ */
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin-bottom: 4px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.registration-form,
+.media-form {
+    grid-template-columns: repeat(3,1fr);
+    align-items: end;
+    gap: 18px;
+    display: grid;
+}
+
+.media-form {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: start;
+}
+
+.media-upload-action {
+    grid-column: 1/-1;
+    justify-self: start;
+}
+
+.form-group {
+    flex-direction: column;
+    gap: 7px;
+    display: flex;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    border: 1px solid var(--border-color);
+    background: #fff;
+    border-radius: 8px;
+    padding: 11px 12px;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+.mac-address-input {
+    align-items: center;
+    gap: 4px;
+    display: flex;
+}
+
+.mac-address-input input {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 48px;
+    padding-inline: 3px;
+}
+
+.primary-button {
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-weight: 600;
+    transition: background .15s;
+}
+
+.primary-button:hover {
+    background: var(--accent-hover);
+}
+
+.success-message {
+    color: var(--success-color);
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.error-message {
+    color: var(--error-color);
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
