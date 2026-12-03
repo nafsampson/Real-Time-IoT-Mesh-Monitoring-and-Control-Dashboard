@@ -1,9 +1,10 @@
 # Smart X
+[![Build & Smoke Test](https://github.com/nafsampson/Real-Time-IoT-Mesh-Monitoring-and-Control-Dashboard/actions/workflows/build-and-smoke-test.yml/badge.svg?branch=main)](https://github.com/nafsampson/Real-Time-IoT-Mesh-Monitoring-and-Control-Dashboard/actions/workflows/build-and-smoke-test.yml)
+
 ![ASP.NET Core .NET 10](https://img.shields.io/badge/ASP.NET_Core-.NET_10-512BD4?logo=dotnet&logoColor=white)
 ![React](https://img.shields.io/badge/Frontend-React-087EA4?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?logo=typescript&logoColor=white)
 [![Load test — 345,600 readings saved](https://img.shields.io/badge/Load_test-345%2C600_readings_saved-238636)](#reproduce-the-accelerated-volume-test)
-[![Build & Smoke Test](https://github.com/nafsampson/Real-Time-IoT-Mesh-Monitoring-and-Control-Dashboard/actions/workflows/build-and-smoke-test.yml/badge.svg?branch=main)](https://github.com/nafsampson/Real-Time-IoT-Mesh-Monitoring-and-Control-Dashboard/actions/workflows/build-and-smoke-test.yml)
 
 ![Gateway Overview with seven days of telemetry activity](docs/screenshots/overview-7-days.png)
 
